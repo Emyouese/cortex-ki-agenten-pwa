@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='cortex-shell-v041',ROOT=new URL('./',self.registration.scope),ASSETS=['index.html','app.js?v=041','styles.css?v=041','manifest.webmanifest','icon-192.png','icon-512.svg','config.js'];
+const CACHE='cortex-shell-v050',ROOT=new URL('./',self.registration.scope),ASSETS=['index.html','app.js?v=050','styles.css?v=050','manifest.webmanifest','icon-192.png','icon-512.svg','config.js'];
 const abs=p=>new URL(p,ROOT).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const p of ASSETS){const u=abs(p),r=await fetch(new Request(u,{cache:'reload'}));if(!r.ok)throw Error('shell unavailable');await c.put(u,r)}await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('cortex-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
