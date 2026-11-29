@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='cortex-demo-shell-v034', root=new URL('./',self.registration.scope), asset=p=>new URL(p,root).href, SHELL=['index.html','app.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.svg','config.js'].map(asset);
+const CACHE='cortex-demo-shell-v035', root=new URL('./',self.registration.scope), asset=p=>new URL(p,root).href, SHELL=['index.html','app.js','styles.css','manifest.webmanifest','icon-192.png','icon-512.svg','config.js'].map(asset);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const path of SHELL){const res=await fetch(new Request(path,{credentials:'same-origin',cache:'reload'}));if(!res.ok)throw Error('App shell unavailable');await cache.put(path,res);}})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('cortex-demo-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
